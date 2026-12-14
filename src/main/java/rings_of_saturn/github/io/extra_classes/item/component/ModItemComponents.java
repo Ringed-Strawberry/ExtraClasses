@@ -21,6 +21,12 @@ public class ModItemComponents {
             ComponentType.<Identifier>builder()
                     .codec(Identifier.CODEC)
                     .build());
+
+    public static final ComponentType<Identifier> FAKE_ITEM_ID = DataComponentGen.registerComponent(
+            Identifier.of(MOD_ID, "fake_item_id"),
+            ComponentType.<Identifier>builder()
+                    .codec(Identifier.CODEC)
+                    .build());
     public static void registerModComponents(){
 
     }

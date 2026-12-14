@@ -1,15 +1,17 @@
-package rings_of_saturn.github.io.extra_classes.spell;
+package rings_of_saturn.github.io.extra_classes.spell.custom;
 
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
+import rings_of_saturn.github.io.extra_classes.spell.Click;
+import rings_of_saturn.github.io.extra_classes.spell.Spell;
 
 import java.util.List;
 
-public class CooldownDebugSpell extends Spell{
+public class CooldownDebugSpell extends Spell {
 
-    protected CooldownDebugSpell(Identifier id, List<Click> inputs, int manaCost, int cooldown) {
+    public CooldownDebugSpell(Identifier id, List<Click> inputs, int manaCost, int cooldown) {
         super(id, inputs, manaCost, cooldown);
     }
 

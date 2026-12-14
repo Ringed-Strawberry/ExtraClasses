@@ -8,20 +8,27 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.command.CommandRegistryAccess;
 import net.minecraft.command.argument.EntityArgumentType;
+import net.minecraft.command.argument.ItemStackArgument;
+import net.minecraft.command.argument.ItemStackArgumentType;
+import net.minecraft.entity.ItemEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.server.command.CommandManager;
 import net.minecraft.server.command.ServerCommandSource;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import ringed_strawberry.github.io.spacelib.commands.util.CommandUtil;
 import rings_of_saturn.github.io.extra_classes.entity.components.ModEntityComponents;
 import rings_of_saturn.github.io.extra_classes.components.types.SpendableIntComponent;
+import rings_of_saturn.github.io.extra_classes.item.custom.FakeItem;
 import rings_of_saturn.github.io.extra_classes.util.ClassesUtil;
 
 import java.util.Collection;
 import java.util.HashSet;
-import java.util.function.Predicate;
 
 import static com.mojang.brigadier.arguments.StringArgumentType.getString;
 import static ringed_strawberry.github.io.spacelib.commands.util.CommandUtil.opCommand;
@@ -40,6 +47,7 @@ public class ModCommands {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             dispatcher.register(rootCommand());
+            dispatcher.register(giveFakeItem(registryAccess));
         });
     }
     private static LiteralArgumentBuilder<ServerCommandSource> rootCommand() {
@@ -176,6 +184,67 @@ public class ModCommands {
             sourceFeedback(context, "Cleared " + player.getName().getString() + "'s class");
         }
         return targets.size();
+    }
+
+
+
+    //give fake item
+
+    public static LiteralArgumentBuilder<ServerCommandSource> giveFakeItem(CommandRegistryAccess commandRegistryAccess) {
+               return opCommand("give_fake")
+                        .then(CommandManager.argument("targets", EntityArgumentType.players())
+                                .then((CommandManager.argument("item", ItemStackArgumentType.itemStack(commandRegistryAccess))
+                                        .executes((context) -> execute(context.getSource(),
+                                                ItemStackArgumentType.getItemStackArgument(context, "item"),
+                                                EntityArgumentType.getPlayers(context, "targets"), 1))).then(CommandManager.argument("count", IntegerArgumentType.integer(1))
+                                        .executes((context) -> execute(context.getSource(),
+                                                ItemStackArgumentType.getItemStackArgument(context, "item"),
+                                                EntityArgumentType.getPlayers(context, "targets"), IntegerArgumentType.getInteger(context, "count"))))));
+    }
+
+    private static int execute(ServerCommandSource source, ItemStackArgument item, Collection<ServerPlayerEntity> targets, int count) throws CommandSyntaxException {
+        ItemStack itemStack = FakeItem.fromItem(item.getItem());
+        int maxCount = itemStack.getMaxCount();
+        int j = maxCount * 100;
+        if (count > j) {
+            source.sendError(Text.translatable("commands.give.failed.toomanyitems", j, itemStack.toHoverableText()));
+            return 0;
+        } else {
+            for(ServerPlayerEntity serverPlayerEntity : targets) {
+                int counter = count;
+
+                while(counter > 0) {
+                    int l = Math.min(maxCount, counter);
+                    counter -= l;
+                    ItemStack itemStack2 = FakeItem.fromItem(item.getItem());
+                    itemStack2.setCount(l);
+                    boolean cantInsert = serverPlayerEntity.getInventory().insertStack(itemStack2);
+                    if (cantInsert && itemStack2.isEmpty()) {
+                        ItemEntity itemEntity = serverPlayerEntity.dropItem(itemStack, false);
+                        if (itemEntity != null) {
+                            itemEntity.setDespawnImmediately();
+                        }
+
+                        serverPlayerEntity.getEntityWorld().playSound(null, serverPlayerEntity.getX(), serverPlayerEntity.getY(), serverPlayerEntity.getZ(), SoundEvents.ENTITY_ITEM_PICKUP, SoundCategory.PLAYERS, 0.2F, ((serverPlayerEntity.getRandom().nextFloat() - serverPlayerEntity.getRandom().nextFloat()) * 0.7F + 1.0F) * 2.0F);
+                        serverPlayerEntity.currentScreenHandler.sendContentUpdates();
+                    } else {
+                        ItemEntity itemEntity = serverPlayerEntity.dropItem(itemStack2, false);
+                        if (itemEntity != null) {
+                            itemEntity.resetPickupDelay();
+                            itemEntity.setOwner(serverPlayerEntity.getUuid());
+                        }
+                    }
+                }
+            }
+
+            if (targets.size() == 1) {
+                source.sendFeedback(() -> Text.translatable("commands.give.success.single", count, itemStack.toHoverableText(), targets.iterator().next().getDisplayName()), true);
+            } else {
+                source.sendFeedback(() -> Text.translatable("commands.give.success.single", count, itemStack.toHoverableText(), targets.size()), true);
+            }
+
+            return targets.size();
+        }
     }
 
 }

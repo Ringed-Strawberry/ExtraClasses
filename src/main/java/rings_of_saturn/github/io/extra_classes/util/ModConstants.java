@@ -3,8 +3,6 @@ package rings_of_saturn.github.io.extra_classes.util;
 import net.minecraft.util.Identifier;
 import ringed_strawberry.github.io.spacelib.math.util.TimeUtil;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 
 import static rings_of_saturn.github.io.extra_classes.ExtraClasses.MOD_ID;
@@ -28,6 +26,8 @@ public class ModConstants {
     public static final String CLEAR_COMMAND = "clear";
 
     public static final String WAND_ITEM_NAME = "wand";
+    public static final String FAKE_ITEM_NAME = "fake_item";
+    public static final String PHASER_ITEM_NAME = "phaser";
 
     public static final String DEBUG_SPELL_NAME = "debug";
     public static final int DEBUG_SPELL_MANA_COST = 10;
@@ -36,10 +36,15 @@ public class ModConstants {
     public static final int DEBUG_COOLDOWN_SPELL_COOLDOWN = TimeUtil.secondsToTicks(10);
     public static final int DEBUG_COOLDOWN_SPELL_MANA_COST = 25;
 
+    public static final int FAKE_ITEM_SPELL_COOLDOWN = TimeUtil.secondsToTicks(4*60);
+    public static final String FAKE_ITEM_SPELL_NAME = "fake_item";
+    public static final int FAKE_ITEM_SPELL_MANA_COST = 100;
+
     public static final int CLICKS_TIMEOUT_TICKS = TimeUtil.secondsToTicks(1);
     public static final String CLICKS_HINT_SEPARATOR = " > ";
 
     public static final int WRONG_CLASS_PENALTY_DURATION = 60;
+    public static final int PHASE_POST_TICKS = 40;
 
     public static Identifier modID(String path){
         return Identifier.of(MOD_ID, path);

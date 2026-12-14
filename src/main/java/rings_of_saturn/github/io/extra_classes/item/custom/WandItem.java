@@ -1,4 +1,4 @@
-package rings_of_saturn.github.io.extra_classes.item;
+package rings_of_saturn.github.io.extra_classes.item.custom;
 
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;

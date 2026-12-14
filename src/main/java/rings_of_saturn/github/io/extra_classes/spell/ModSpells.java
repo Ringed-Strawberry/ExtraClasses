@@ -1,6 +1,9 @@
 package rings_of_saturn.github.io.extra_classes.spell;
 
 import net.minecraft.util.Identifier;
+import rings_of_saturn.github.io.extra_classes.spell.custom.CooldownDebugSpell;
+import rings_of_saturn.github.io.extra_classes.spell.custom.DebugSpell;
+import rings_of_saturn.github.io.extra_classes.spell.custom.FakeItemSpell;
 
 import java.util.*;
 
@@ -16,6 +19,8 @@ public class ModSpells {
                 List.of(Click.RIGHT,Click.LEFT), DEBUG_SPELL_MANA_COST));
         register(new CooldownDebugSpell(Identifier.of(MOD_ID, DEBUG_COOLDOWN_SPELL_NAME),
                 List.of(Click.RIGHT,Click.RIGHT,Click.LEFT), DEBUG_COOLDOWN_SPELL_MANA_COST, DEBUG_COOLDOWN_SPELL_COOLDOWN));
+        register(new FakeItemSpell(Identifier.of(MOD_ID, FAKE_ITEM_SPELL_NAME),
+                List.of(Click.RIGHT,Click.RIGHT,Click.LEFT), FAKE_ITEM_SPELL_MANA_COST, FAKE_ITEM_SPELL_COOLDOWN));
     }
 
     public static void register(Spell spell) {

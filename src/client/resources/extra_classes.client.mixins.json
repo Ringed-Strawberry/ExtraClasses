@@ -1,9 +1,11 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "rings_of_saturn.github.io.extra_classes.mixin.client",
+  "package": "rings_of_saturn.github.io.extra_classes.client.mixin",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "DrawContextMixin",
+    "ScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1
