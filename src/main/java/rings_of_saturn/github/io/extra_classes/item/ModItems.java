@@ -20,7 +20,8 @@ public class ModItems {
     public static final Item WAND = ItemGen.createItem(Identifier.of(MOD_ID, WAND_ITEM_NAME),
             WandItem::new, new Item.Settings().component(ModItemComponents.WAND_SPELLS,
                             List.of(ModConstants.modID(DEBUG_SPELL_NAME),
-                                    ModConstants.modID(DEBUG_COOLDOWN_SPELL_NAME)
+                                    ModConstants.modID(DEBUG_COOLDOWN_SPELL_NAME),
+                                    ModConstants.modID(GATEWAY_OF_BLADES_SPELL_NAME)
                             ))
                     .component(ModItemComponents.REQUIRED_CLASS, END_WIZARD_ID)
     );

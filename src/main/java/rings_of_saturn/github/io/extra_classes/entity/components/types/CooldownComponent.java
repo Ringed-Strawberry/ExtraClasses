@@ -4,12 +4,14 @@ import net.minecraft.storage.ReadView;
 import net.minecraft.storage.WriteView;
 import net.minecraft.util.Identifier;
 import org.ladysnake.cca.api.v3.component.sync.AutoSyncedComponent;
+import org.ladysnake.cca.api.v3.component.tick.ServerTickingComponent;
 import rings_of_saturn.github.io.extra_classes.components.types.IntIdentifierMapComponent;
 import rings_of_saturn.github.io.extra_classes.entity.components.ModEntityComponents;
 
 import java.util.LinkedHashMap;
+import java.util.Map;
 
-public class CooldownComponent implements IntIdentifierMapComponent, AutoSyncedComponent {
+public class CooldownComponent implements IntIdentifierMapComponent, AutoSyncedComponent, ServerTickingComponent {
     private LinkedHashMap<Identifier, Integer> value = LinkedHashMap.newLinkedHashMap(0);
     private final Object provider;
 
@@ -29,20 +31,42 @@ public class CooldownComponent implements IntIdentifierMapComponent, AutoSyncedC
     }
 
     @Override
-    public void readData(ReadView readView) {
-        int length = readView.getInt("list_length", 0);
-        for (int i = 0; i < length; i++) {
-            this.value.put(Identifier.of(readView.getString("key" + i, "")), readView.getInt("value" + i, 0));
+    public void serverTick() {
+        boolean changed = false;
+        for (Map.Entry<Identifier, Integer> entry : this.value.entrySet()) {
+            int remaining = entry.getValue();
+            if (remaining > 0) {
+                entry.setValue(remaining - 1);
+                changed = true;
+            }
+        }
+        if (changed) {
+            ModEntityComponents.COOLDOWNS.sync(this.provider);
         }
     }
+
+
+    @Override
+    public void readData(ReadView readView) {
+        this.value.clear();
+        int length = readView.getInt("list_length", 0);
+        for (int i = 0; i < length; i++) {
+            String key = readView.getString("key" + i, "");
+            if (!key.isEmpty()) {
+                this.value.put(Identifier.of(key), readView.getInt("value" + i, 0));
+            }
+        }
+    }
+
 
     @Override
     public void writeData(WriteView writeView) {
         writeView.putInt("list_length", this.value.size());
-        for (int i = 0; i < this.value.size(); i++) {
-            Identifier id = (Identifier) this.value.keySet().toArray()[i];
-            writeView.putInt("value" + i, this.value.get(id));
-            writeView.putString("key" + i, id.toString());
+        int i = 0;
+        for (Map.Entry<Identifier, Integer> entry : this.value.entrySet()) {
+            writeView.putString("key" + i, entry.getKey().toString());
+            writeView.putInt("value" + i, entry.getValue());
+            i = i + 1;
         }
     }
 

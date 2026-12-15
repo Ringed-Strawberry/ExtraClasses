@@ -8,6 +8,7 @@ public interface SpellCastingComponent extends Component {
     int getRemainingTicks();
     Identifier getActiveSpell();
     int getElapsedTicks();
+    boolean isCasting();
 
     void start(Identifier spellId, int durationTicks);
 

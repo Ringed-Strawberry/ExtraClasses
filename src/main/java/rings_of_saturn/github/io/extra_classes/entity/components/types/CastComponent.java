@@ -47,6 +47,7 @@ public class CastComponent implements ServerTickingComponent, AutoSyncedComponen
 
         if (this.remainingTicks <= 0) {
             spell.onCastEnd(serverPlayer);
+            spell.cast(serverPlayer);
             this.activeSpell = null;
             this.remainingTicks = 0;
             this.elapsedTicks = 0;
@@ -69,6 +70,7 @@ public class CastComponent implements ServerTickingComponent, AutoSyncedComponen
         return this.elapsedTicks;
     }
 
+    @Override
     public boolean isCasting() {
         return this.activeSpell != null;
     }

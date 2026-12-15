@@ -16,11 +16,24 @@ public class ModSpells {
 
     public static void registerModSpells() {
         register(new DebugSpell(Identifier.of(MOD_ID, DEBUG_SPELL_NAME),
-                List.of(Click.RIGHT,Click.LEFT), DEBUG_SPELL_MANA_COST));
+                List.of(Click.RIGHT,Click.LEFT, Click.LEFT), DEBUG_SPELL_MANA_COST));
         register(new CooldownDebugSpell(Identifier.of(MOD_ID, DEBUG_COOLDOWN_SPELL_NAME),
-                List.of(Click.RIGHT,Click.RIGHT,Click.LEFT), DEBUG_COOLDOWN_SPELL_MANA_COST, DEBUG_COOLDOWN_SPELL_COOLDOWN));
+                List.of(Click.LEFT,Click.RIGHT,Click.LEFT), DEBUG_COOLDOWN_SPELL_MANA_COST, DEBUG_COOLDOWN_SPELL_COOLDOWN));
         register(new FakeItemSpell(Identifier.of(MOD_ID, FAKE_ITEM_SPELL_NAME),
                 List.of(Click.RIGHT,Click.RIGHT,Click.LEFT), FAKE_ITEM_SPELL_MANA_COST, FAKE_ITEM_SPELL_COOLDOWN));
+        register(new GatewayOfBlades(
+                Identifier.of(MOD_ID, GATEWAY_OF_BLADES_SPELL_NAME),
+                List.of(Click.RIGHT, Click.RIGHT, Click.RIGHT),
+                GATEWAY_OF_BLADES_SPELL_MANA_COST,
+                GATEWAY_OF_BLADES_SPELL_COOLDOWN,
+                GATEWAY_OF_BLADES_PORTALS_LEVEL_1,
+                GATEWAY_OF_BLADES_DAMAGE_MULT_LEVEL_1,
+                List.of(ThrownWeaponType.SWORD, ThrownWeaponType.TRIDENT),
+                GATEWAY_OF_BLADES_AREA_RADIUS_LEVEL_1,
+                GATEWAY_OF_BLADES_PORTAL_DISTANCE_LEVEL_1,
+                GATEWAY_OF_BLADES_PORTAL_SHOTS_MIN_LEVEL_1,
+                GATEWAY_OF_BLADES_PORTAL_SHOTS_MAX_LEVEL_1));
+
     }
 
     public static void register(Spell spell) {

@@ -3,6 +3,7 @@ package rings_of_saturn.github.io.extra_classes;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.util.Identifier;
 import rings_of_saturn.github.io.extra_classes.command.ModCommands;
+import rings_of_saturn.github.io.extra_classes.entity.ModEntities;
 import rings_of_saturn.github.io.extra_classes.item.event.ItemProtector;
 import rings_of_saturn.github.io.extra_classes.item.component.ModItemComponents;
 import rings_of_saturn.github.io.extra_classes.network.ModPayloads;
@@ -28,5 +29,6 @@ public class ExtraClasses implements ModInitializer {
         ModSpells.registerModSpells();
         ModPayloads.register();
         ItemProtector.registerProtection();
+        ModEntities.registerModEntites();
     }
 }

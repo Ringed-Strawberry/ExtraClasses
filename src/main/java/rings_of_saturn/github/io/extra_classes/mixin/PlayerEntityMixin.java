@@ -17,13 +17,6 @@ public abstract class PlayerEntityMixin {
     PlayerEntity entity = (PlayerEntity) (Object) this;
 
     @Inject(method = "tick", at=@At("TAIL"))
-    private void tickCooldowns(CallbackInfo ci){
-        if(!entity.getEntityWorld().isClient()){
-            CooldownsUtil.decrementCooldowns(entity);
-        }
-    }
-
-    @Inject(method = "tick", at=@At("TAIL"))
     private void tickAbilities(CallbackInfo ci){
         if(ClassesUtil.isEyeWarlock(entity)){
             if(entity.isSneaking() && entity.fallDistance > 0){

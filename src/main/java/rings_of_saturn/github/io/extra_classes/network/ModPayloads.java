@@ -40,8 +40,14 @@ public class ModPayloads {
                 return;
             }
 
-            if(!CooldownsUtil.isCooldownFinished(spell, player)){
+            if (!CooldownsUtil.isCooldownFinished(spell, player)) {
                 player.sendMessage(Text.literal("Spell on cooldown!"), true);
+                return;
+            }
+
+            CastComponent cast = ModEntityComponents.CAST.get(player);
+            if (spell.getCastDuration() > 0 && cast.isCasting()) {
+                player.sendMessage(Text.literal("Already casting"), true);
                 return;
             }
 
@@ -51,11 +57,6 @@ public class ModPayloads {
             }
 
             if (spell.getCastDuration() > 0) {
-                CastComponent cast = ModEntityComponents.CAST.get(player);
-                if (cast.isCasting()) {
-                    player.sendMessage(Text.literal("Already casting"), true);
-                    return;
-                }
                 cast.start(spell.getId(), spell.getCastDuration());
                 spell.onCastStart(player);
             } else {

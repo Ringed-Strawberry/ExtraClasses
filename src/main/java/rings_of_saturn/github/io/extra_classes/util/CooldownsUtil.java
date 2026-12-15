@@ -16,57 +16,27 @@ public class CooldownsUtil {
             return true;
     }
 
-    public static boolean isCooldownFinished(Identifier spell, PlayerEntity player){
-        getPlayerCooldowns(player).putIfAbsent(spell, 0);
-        return getPlayerCooldowns(player).get(spell) == 0;
+    public static boolean isCooldownFinished(Identifier spell, PlayerEntity player) {
+        Integer remaining = getPlayerCooldowns(player).get(spell);
+        if (remaining == null) {
+            return true;
+        }
+        return remaining <= 0;
     }
 
-    public static void setCooldown(Identifier spell, PlayerEntity player, int amount){
+    public static void setCooldown(Identifier spell, PlayerEntity player, int amount) {
         getPlayerCooldowns(player).put(spell, amount);
+        ModEntityComponents.COOLDOWNS.sync(player);
     }
 
-    private static int getPlayerCooldown(Spell spell, PlayerEntity player) {
-        return getPlayerCooldown(spell.getId(), player);
-    }
-
-    private static int getPlayerCooldown(Identifier spell, PlayerEntity player) {
-        return ModEntityComponents.COOLDOWNS.get(player).getValue().get(spell);
-    }
-
-    public static void decrementCooldown(Spell spell, PlayerEntity player){
-        decrementCooldown(spell,player,1);
-    }
-
-    public static void decrementCooldown(Spell spell, PlayerEntity player, int amount){
-        decrementCooldown(spell.getId(), player, amount);
-    }
-
-    public static void decrementCooldown(Identifier spell, PlayerEntity player, int amount){
-        setCooldown(spell,player, getPlayerCooldown(spell,player)-amount);
-    }
-
-    public static void decrementCooldowns(PlayerEntity player, int amount){
-        for(Identifier id : getPlayerCooldowns(player).keySet()){
-            decrementCooldown(id,player,amount);
-        }
-    }
-
-    public static void decrementCooldowns(PlayerEntity player){
-        for(Identifier id : getPlayerCooldowns(player).keySet()){
-            if(!isCooldownFinished(id, player)) {
-                player.sendMessage(Text.of(String.valueOf(getPlayerCooldown(id, player))), false);
-                decrementCooldown(id, player, 1);
-            }
-        }
-    }
-
-    public static void resetCooldown(Spell spell, PlayerEntity player){
-        getPlayerCooldowns(player).put(spell.getId(), spell.getCooldown());
+    public static void resetCooldown(Spell spell, PlayerEntity player) {
+        setCooldown(spell.getId(), player, spell.getCooldown());
     }
 
     private static LinkedHashMap<Identifier, Integer> getPlayerCooldowns(PlayerEntity player) {
-        if(ModEntityComponents.COOLDOWNS.get(player).getValue() == null)
+        if (ModEntityComponents.COOLDOWNS.get(player).getValue() == null) {
             ModEntityComponents.COOLDOWNS.get(player).setValue(LinkedHashMap.newLinkedHashMap(0));
+        }
         return ModEntityComponents.COOLDOWNS.get(player).getValue();
     }
 
