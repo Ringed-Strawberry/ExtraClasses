@@ -194,16 +194,16 @@ public class ModCommands {
                return opCommand("give_fake")
                         .then(CommandManager.argument("targets", EntityArgumentType.players())
                                 .then((CommandManager.argument("item", ItemStackArgumentType.itemStack(commandRegistryAccess))
-                                        .executes((context) -> execute(context.getSource(),
+                                        .executes((context) -> giveFakeItem(context.getSource(),
                                                 ItemStackArgumentType.getItemStackArgument(context, "item"),
                                                 EntityArgumentType.getPlayers(context, "targets"), 1))).then(CommandManager.argument("count", IntegerArgumentType.integer(1))
-                                        .executes((context) -> execute(context.getSource(),
+                                        .executes((context) -> giveFakeItem(context.getSource(),
                                                 ItemStackArgumentType.getItemStackArgument(context, "item"),
                                                 EntityArgumentType.getPlayers(context, "targets"), IntegerArgumentType.getInteger(context, "count"))))));
     }
 
-    private static int execute(ServerCommandSource source, ItemStackArgument item, Collection<ServerPlayerEntity> targets, int count) throws CommandSyntaxException {
-        ItemStack itemStack = FakeItem.fromItem(item.getItem());
+    private static int giveFakeItem(ServerCommandSource source, ItemStackArgument item, Collection<ServerPlayerEntity> targets, int count) throws CommandSyntaxException {
+        ItemStack itemStack = FakeItem.fromStack(item.createStack(count, true));
         int maxCount = itemStack.getMaxCount();
         int j = maxCount * 100;
         if (count > j) {
@@ -216,7 +216,7 @@ public class ModCommands {
                 while(counter > 0) {
                     int l = Math.min(maxCount, counter);
                     counter -= l;
-                    ItemStack itemStack2 = FakeItem.fromItem(item.getItem());
+                    ItemStack itemStack2 = FakeItem.fromStack(item.createStack(count, true));
                     itemStack2.setCount(l);
                     boolean cantInsert = serverPlayerEntity.getInventory().insertStack(itemStack2);
                     if (cantInsert && itemStack2.isEmpty()) {

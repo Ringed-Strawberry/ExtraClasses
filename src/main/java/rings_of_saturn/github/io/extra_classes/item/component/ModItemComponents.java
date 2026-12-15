@@ -2,6 +2,7 @@ package rings_of_saturn.github.io.extra_classes.item.component;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.component.ComponentType;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 import ringed_strawberry.github.io.spacelib.item.components.DataComponentGen;
 
@@ -22,10 +23,10 @@ public class ModItemComponents {
                     .codec(Identifier.CODEC)
                     .build());
 
-    public static final ComponentType<Identifier> FAKE_ITEM_ID = DataComponentGen.registerComponent(
-            Identifier.of(MOD_ID, "fake_item_id"),
-            ComponentType.<Identifier>builder()
-                    .codec(Identifier.CODEC)
+    public static final ComponentType<ItemStack> STACK_TO_FAKE = DataComponentGen.registerComponent(
+            Identifier.of(MOD_ID, "stack_to_fake"),
+            ComponentType.<ItemStack>builder()
+                    .codec(ItemStack.CODEC)
                     .build());
     public static void registerModComponents(){
 

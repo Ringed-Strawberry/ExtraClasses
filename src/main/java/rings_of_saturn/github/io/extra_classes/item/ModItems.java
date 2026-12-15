@@ -1,7 +1,7 @@
 package rings_of_saturn.github.io.extra_classes.item;
 
-import net.minecraft.component.DataComponentTypes;
 import net.minecraft.item.Item;
+import net.minecraft.item.Items;
 import net.minecraft.util.Identifier;
 import ringed_strawberry.github.io.spacelib.item.ItemGen;
 import rings_of_saturn.github.io.extra_classes.item.component.ModItemComponents;
@@ -28,8 +28,8 @@ public class ModItems {
 
     public static final Item FAKE_ITEM = ItemGen.createItem(Identifier.of(MOD_ID, FAKE_ITEM_NAME),
             FakeItem::new, new Item.Settings()
-                    .component(DataComponentTypes.ITEM_MODEL,
-                            Identifier.ofVanilla("stick"))
+                    .component(ModItemComponents.STACK_TO_FAKE,
+                            Items.DIAMOND_SWORD.getDefaultStack())
     );
 
     public static final Item PHASER = ItemGen.createItem(modID(PHASER_ITEM_NAME), PhaserItem::new,

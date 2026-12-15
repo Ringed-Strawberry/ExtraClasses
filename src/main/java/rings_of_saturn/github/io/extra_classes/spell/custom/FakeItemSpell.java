@@ -15,6 +15,7 @@ public class FakeItemSpell extends Spell {
 
     @Override
     public void cast(ServerPlayerEntity caster) {
+
         super.cast(caster);
     }
 }
